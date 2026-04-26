@@ -8,6 +8,8 @@ Run your work: python drill.py
 Test your work: the autograder runs automatically when you open a PR.
 """
 
+from pydoc import text
+
 import spacy
 
 nlp = spacy.load("en_core_web_sm")
@@ -29,10 +31,18 @@ def preprocess_text(text, stop_words):
         List of cleaned, lowercase token strings with punctuation
         and stop words removed.
     """
-    # TODO: Call nlp(text), iterate tokens, skip token.is_punct and
-    #       token.is_space, lowercase token.text, drop stop words
-    pass
+    doc = nlp(text)
+    cleaned_tokens = []
+    
+    for token in doc:
+        if token.is_punct or token.is_space:
+            continue
+        word = token.text.lower()
+        if word in stop_words:
+            continue
+        cleaned_tokens.append(word)
 
+    return cleaned_tokens
 
 def extract_linguistic_annotations(text):
     """Extract linguistic annotations for each token in the text.
@@ -44,8 +54,13 @@ def extract_linguistic_annotations(text):
         List of (token_text, pos_tag, dep_label) tuples — one per
         token. Use spaCy's .text, .pos_, and .dep_ attributes.
     """
-    # TODO: Process text with spaCy and build annotation tuples
-    pass
+    doc = nlp(text)
+    annotations = []
+    
+    for token in doc:
+        annotations.append((token.text, token.pos_, token.dep_))
+
+    return annotations
 
 
 def extract_entities(text):
@@ -59,8 +74,12 @@ def extract_entities(text):
         appearance order. Use doc.ents and each entity's .text
         and .label_ attributes.
     """
-    # TODO: Process text with spaCy and extract entity tuples
-    pass
+    doc = nlp(text)
+    entities = []
+    for ent in doc.ents:
+        entities.append((ent.text, ent.label_))
+
+    return entities
 
 
 if __name__ == "__main__":
